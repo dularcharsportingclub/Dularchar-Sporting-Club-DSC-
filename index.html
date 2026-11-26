@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দুলারচর স্পোর্টিং ক্লাব</title>
+<meta name="description" content="দুলারচর স্পোর্টিং ক্লাব — গ্রামের মাটি, গ্রামের গর্ব।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f7f4;color:#16211c;line-height:1.7}
+nav{position:sticky;top:0;z-index:50;background:#0b3d2c;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav a{color:#cfe3d6;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:#e8b64c}
+header{background:linear-gradient(135deg,#0b3d2c,#125c41 60%,#0b3d2c);color:#fff;text-align:center;padding:48px 20px 40px}
+.crest{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8b64c,#a97f22);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#0b3d2c;border:4px solid #ffffff33}
+header h1{font-size:30px}
+header p{color:#d6e8dd;margin-top:6px}
+.btns{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{background:#e8b64c;color:#0b3d2c;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:700;font-size:14px;display:inline-block}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff66}
+section{max-width:960px;margin:0 auto;padding:44px 20px}
+h2{font-size:23px;color:#0b3d2c;border-left:6px solid #e8b64c;padding-left:12px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.stat{background:#fff;border:1px solid #dbe5de;border-radius:10px;padding:18px;text-align:center}
+.stat b{display:block;font-size:30px;color:#0b3d2c}
+.stat span{font-size:13px;color:#5b6b62}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dbe5de;border-radius:10px;padding:16px;text-align:center}
+.no{font-size:26px;font-weight:700;color:#e8b64c;line-height:1}
+.card h4{font-size:15px;margin-top:6px}
+.pos{font-size:13px;color:#0b3d2c;font-weight:600}
+.meta{font-size:12px;color:#7a8a81;margin-top:4px}
+.legend{border-top:3px solid #e8b64c}
+.trophy{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dbe5de;border-left:4px solid #e8b64c;border-radius:8px;padding:14px;margin-bottom:10px}
+.trophy b{color:#0b3d2c}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #eef2ef;font-size:14px}
+th{background:#0b3d2c;color:#fff;font-weight:600}
+footer{background:#0b3d2c;color:#a9c6b7;text-align:center;padding:26px 20px;font-size:13px}
+footer a{color:#e8b64c}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">ক্লাব</a><a href="#team">দল</a><a href="#legends">প্রাক্তন</a>
+  <a href="#trophies">অর্জন</a><a href="#gallery">গ্যালারি</a><a href="#committee">কমিটি</a><a href="#contact">যোগাযোগ</a>
+</nav>
+
+<header>
+  <div class="crest" id="crest">ডিএসসি</div>
+  <h1 id="clubName">ক্লাবের নাম</h1>
+  <p id="tagline"></p>
+  <div class="btns"><a class="btn" href="#team">দল দেখুন</a><a class="btn ghost" href="#contact">যোগ দিন</a></div>
+</header>
+
+<section id="about">
+  <h2>ক্লাব সম্পর্কে</h2>
+  <div class="stats" id="stats"></div>
+  <p style="margin-top:18px" id="aboutText"></p>
+</section>
+
+<section id="team">
+  <h2>বর্তমান দল</h2>
+  <div class="grid" id="players"></div>
+</section>
+
+<section id="legends">
+  <h2>প্রাক্তন খেলোয়াড়</h2>
+  <div class="grid" id="legends"></div>
+</section>
+
+<section id="trophies">
+  <h2>অর্জন</h2>
+  <div id="trophiesList"></div>
+</section>
+
+<section id="gallery">
+  <h2>গ্যালারি</h2>
+  <div class="gallery" id="galleryList"></div>
+</section>
+
+<section id="committee">
+  <h2>পরিচালনা কমিটি</h2>
+  <table><thead><tr><th>পদ</th><th>নাম</th><th>মেয়াদ</th></tr></thead><tbody id="committeeList"></tbody></table>
+</section>
+
+<section id="contact">
+  <h2>যোগাযোগ</h2>
+  <p id="contactText"></p>
+  <p style="margin-top:10px"><a class="btn" id="fbLink" href="#">ফেসবুক পেজ</a></p>
+</section>
+
+<footer>© <span id="year"></span> <span id="footName"></span> · গ্রামের গর্ব</footer>
+
+<script>
+/* ===== শুধু এই ব্লকটা এডিট করুন ===== */
+const CLUB = {
+  name: "দুলারচর স্পোর্টিং ক্লাব",
+  crest: "ডিএসসি",
+  tagline: "গ্রামের মাটি, গ্রামের গর্ব",
+  est: "২০১৫",
+  about: "দুলারচর স্পোর্টিং ক্লাব আমাদের গ্রামের ছেলেমেয়েদের খেলাধুলার ঠিকানা। মাঠ, ট্রেনিং আর গ্রামের মানুষের ভালোবাসা নিয়ে আমরা পথ চলি।",
+  contact: "নতুন খেলোয়াড়, স্পন্সর বা যেকোনো পরামর্শে যোগাযোগ করুন: ০১XXXXXXXXX",
+  facebook: "https://facebook.com/yourpage",
+  stats: [
+    { n: "৪২", l: "বর্তমান খেলোয়াড়" },
+    { n: "৭", l: "অর্জিত ট্রফি" },
+    { n: "১০", l: "বছরের যাত্রা" }
+  ],
+  players: [
+    { no: "১০", name: "প্লেয়ারের নাম", pos: "স্ট্রাইকার", since: "২০২১" },
+    { no: "৭",  name: "প্লেয়ারের নাম", pos: "মিডফিল্ডার", since: "২০২০" },
+    { no: "৪",  name: "প্লেয়ারের নাম", pos: "ডিফেন্ডার", since: "২০১৯" },
+    { no: "১",  name: "প্লেয়ারের নাম", pos: "গোলকিপার", since: "২০২২" }
+  ],
+  legends: [
+    { no: "৯", name: "প্লেয়ারের নাম", pos: "স্ট্রাইকার", since: "২০১৫ – ২০২২" }
+  ],
+  trophies: [
+    { icon: "🏆", title: "চ্যাম্পিয়ন — দুলারচর ফুটবল টুর্নামেন্ট", year: "২০২৩" }
+  ],
+  gallery: ["images/1.jpg", "images/2.jpg"],
+  committee: [
+    { role: "সভাপতি", name: "নাম", term: "২০২৪–২০২৬" },
+    { role: "সাধারণ সম্পাদক", name: "নাম", term: "২০২৪–২০২৬" }
+  ]
+};
+/* ==================================== */
+
+document.getElementById('clubName').textContent = CLUB.name;
+document.getElementById('crest').textContent = CLUB.crest;
+document.getElementById('tagline').textContent = CLUB.tagline + ' · প্রতিষ্ঠা ' + CLUB.est;
+document.getElementById('aboutText').textContent = CLUB.about;
+document.getElementById('contactText').textContent = CLUB.contact;
+document.getElementById('fbLink').href = CLUB.facebook;
+document.getElementById('footName').textContent = CLUB.name;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('stats').innerHTML = CLUB.stats
+  .map(s => `<div class="stat"><b>${s.n}</b><span>${s.l}</span></div>`).join('');
+
+const card = (p, legend) => `<div class="card${legend ? ' legend' : ''}">
+  <div class="no">${p.no}</div><h4>${p.name}</h4>
+  <p class="pos">${p.pos}</p><p class="meta">${legend ? '' : 'যোগদান: '}${p.since}</p></div>`;
+
+document.getElementById('players').innerHTML = CLUB.players.map(p => card(p, false)).join('');
+document.getElementById('legends').innerHTML = CLUB.legends.map(p => card(p, true)).join('');
+
+document.getElementById('trophiesList').innerHTML = CLUB.trophies
+  .map(t => `<div class="trophy"><span>${t.icon}</span><div><b>${t.title}</b><br><span style="font-size:13px;color:#5b6b62">${t.year}</span></div></div>`).join('');
+
+document.getElementById('galleryList').innerHTML = CLUB.gallery
+  .map(src => `<img src="${src}" alt="ক্লাবের ছবি" loading="lazy">`).join('');
+
+document.getElementById('committeeList').innerHTML = CLUB.committee
+  .map(c => `<tr><td>${c.role}</td><td>${c.name}</td><td>${c.term}</td></tr>`).join('');
+</script>
+</body>
+</html>
